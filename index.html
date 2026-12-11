@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2a">
+  <meta name="description" content="A little Christmas world made with appreciation for Menaya.">
+  <title>A Little Christmas Made for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Back to beginning"><span class="brand-star">✦</span> A LITTLE CHRISTMAS</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="#story">Story</a><a href="#gifts">Gifts</a><a href="#memories">Memories</a><a href="#wishes">Wishes</a><a href="#soundtrack">Music</a><a href="#letter">Letter</a>
+    </nav>
+    <button class="sound-toggle" id="soundToggle" aria-pressed="false" title="Toggle gentle ambient sound">♫ <span>Sound off</span></button>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-sky">
+        <span class="moon"></span><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span>
+        <div class="distant-hills"></div>
+        <div class="village">
+          <div class="cottage cottage-one"><i></i><b></b><span></span></div>
+          <div class="cottage cottage-two"><i></i><b></b><span></span></div>
+          <div class="cottage cottage-three"><i></i><b></b><span></span></div>
+          <div class="pine pine-one">♠</div><div class="pine pine-two">♠</div><div class="pine pine-three">♠</div>
+        </div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">A SPECIAL CHRISTMAS EXPERIENCE · 25 DECEMBER 2026</p>
+        <div class="hero-gift" id="heroGift" role="button" tabindex="0" aria-label="Open your Christmas gift">
+          <span class="gift-bow">✧</span><span class="gift-lid"></span><span class="gift-box"></span><span class="gift-ribbon"></span>
+        </div>
+        <p class="script-note">A little surprise for</p>
+        <h1>Hello, <em>Menaya</em>.</h1>
+        <p class="hero-copy">Some gifts are wrapped in paper. Others are made of little moments, thoughtful words and a little Christmas magic.</p>
+        <button class="primary-btn" id="enterBtn">OPEN YOUR CHRISTMAS GIFT <span>↗</span></button>
+        <p class="tiny-note">Take your time. There's no hurry in this little world.</p>
+      </div>
+      <a class="scroll-cue" href="#story">SCROLL TO EXPLORE <span>↓</span></a>
+    </section>
+
+    <section class="section story-section" id="story">
+      <div class="section-heading">
+        <p class="eyebrow">01 / A LITTLE WINTER STORY</p>
+        <h2>Welcome to this <em>little world.</em></h2>
+        <p>Every little world has its own story. This one holds a few surprises, a little Christmas magic, and some thoughts worth sharing.</p>
+      </div>
+      <div class="story-grid">
+        <button class="snowglobe" id="snowglobe" aria-label="Shake the snow globe">
+          <span class="globe-stars">✦　✧　✦</span><span class="globe-house">⌂</span><span class="globe-tree">♠</span><span class="globe-snow" id="globeSnow">❄　·　❄</span><span class="globe-base"></span>
+          <small>tap to make it snow</small>
+        </button>
+        <div class="story-copy">
+          <span class="chapter-tag">A NOTE FROM THE MAKER</span>
+          <h3>Little things can make a world feel warmer.</h3>
+          <p>This small Christmas place was put together one detail at a time. Not because everything has to be grand, but because thoughtful little things can mean a lot.</p>
+          <button class="text-btn" id="lanternBtn">Discover a hidden note <span>✦</span></button>
+          <p class="hidden-note" id="lanternNote" hidden>Sometimes, the smallest moments become the ones we remember most.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gifts-section" id="gifts">
+      <div class="section-heading">
+        <p class="eyebrow">02 / THE CHRISTMAS TREE</p>
+        <h2>Seven little <em>gifts.</em></h2>
+        <p>Each one holds a small thought. Open whichever catches your eye.</p>
+      </div>
+      <div class="gift-progress"><span id="giftCount">0</span> of 7 little gifts opened <div class="progress-track"><i id="giftProgress"></i></div></div>
+      <div class="presents" id="presents">
+        <button class="present" data-gift="0" style="--gift:#8b3443"><span class="present-number">01</span><span class="present-box">🎁</span><b>A little appreciation</b><small>unwrap me</small></button>
+        <button class="present" data-gift="1" style="--gift:#315d49"><span class="present-number">02</span><span class="present-box">🎁</span><b>A little kindness</b><small>unwrap me</small></button>
+        <button class="present" data-gift="2" style="--gift:#a77b42"><span class="present-number">03</span><span class="present-box">🎁</span><b>A little laughter</b><small>unwrap me</small></button>
+        <button class="present" data-gift="3" style="--gift:#6b4b76"><span class="present-number">04</span><span class="present-box">🎁</span><b>A little melody</b><small>unwrap me</small></button>
+        <button class="present" data-gift="4" style="--gift:#9b5b38"><span class="present-number">05</span><span class="present-box">🎁</span><b>A little encouragement</b><small>unwrap me</small></button>
+        <button class="present" data-gift="5" style="--gift:#426779"><span class="present-number">06</span><span class="present-box">🎁</span><b>A little mystery</b><small>unwrap me</small></button>
+        <button class="present special-present" data-gift="6" style="--gift:#b18a4d"><span class="present-number">07</span><span class="present-box">✨</span><b>Something special</b><small>unwrap me</small></button>
+      </div>
+      <p class="section-footnote">A little reminder: you can explore these in any order.</p>
+    </section>
+
+    <section class="section memories-section" id="memories">
+      <div class="section-heading">
+        <p class="eyebrow">03 / THE MEMORY CORNER</p>
+        <h2>Little moments, <em>beautiful memories.</em></h2>
+        <p>A few placeholders for the moments that deserve a page of their own.</p>
+      </div>
+      <div class="memory-grid">
+        <article class="memory-card" tabindex="0"><div class="memory-art art-chat">“</div><span class="memory-date">A LITTLE BEGINNING</span><h3>The first hello</h3><p>Some lovely connections begin in the most unexpected ways. This page is waiting for the story of yours.</p><span class="memory-edit">PERSONALISE THIS MEMORY ↗</span></article>
+        <article class="memory-card" tabindex="0"><div class="memory-art art-stars">✦</div><span class="memory-date">THE LITTLE DETAILS</span><h3>Things worth noticing</h3><p>A kind word, a thoughtful question, a smile in a conversation — the little things are often the loveliest.</p><span class="memory-edit">PERSONALISE THIS MEMORY ↗</span></article>
+        <article class="memory-card" tabindex="0"><div class="memory-art art-book">✧</div><span class="memory-date">A PAGE FOR LAUGHTER</span><h3>Unexpected smiles</h3><p>A space for a funny conversation, an inside joke, or a moment that made an ordinary day brighter.</p><span class="memory-edit">PERSONALISE THIS MEMORY ↗</span></article>
+        <article class="memory-card" tabindex="0"><div class="memory-art art-snow">❄</div><span class="memory-date">MORE TO COME</span><h3>The next chapters</h3><p>There are still new conversations, new stories and new memories waiting somewhere in the future.</p><span class="memory-edit">PERSONALISE THIS MEMORY ↗</span></article>
+      </div>
+      <p class="section-footnote">These are sample messages, not claims about specific events. Replace them with real memories before sharing.</p>
+    </section>
+
+    <section class="section wishes-section" id="wishes">
+      <div class="section-heading">
+        <p class="eyebrow">04 / A UNIVERSE OF WISHES</p>
+        <h2>If I could send you <em>seven stars...</em></h2>
+        <p>Choose a star. Each one carries a little wish for your journey ahead.</p>
+      </div>
+      <div class="wish-universe">
+        <div class="constellation-line"></div>
+        <button class="wish-star ws1" data-wish="Happiness|May your days be filled with genuine happiness and little reasons to smile.">✦<small>01</small></button>
+        <button class="wish-star ws2" data-wish="Confidence|May you always recognise the strength and ability you already carry.">✧<small>02</small></button>
+        <button class="wish-star ws3" data-wish="Success|May your hard work open doors to beautiful opportunities.">✦<small>03</small></button>
+        <button class="wish-star ws4" data-wish="Friendship|May you always find people who respect, encourage and appreciate you.">✧<small>04</small></button>
+        <button class="wish-star ws5" data-wish="Courage|May you keep moving towards the things that matter to you.">✦<small>05</small></button>
+        <button class="wish-star ws6" data-wish="Peace|May you find calm, even when life gets a little busy.">✧<small>06</small></button>
+        <button class="wish-star ws7" data-wish="Dreams|May your future hold more wonderful possibilities than you can imagine.">✦<small>07</small></button>
+      </div>
+      <div class="wish-reveal" id="wishReveal" aria-live="polite"><span>✦</span><p>YOUR LITTLE WISH WILL APPEAR HERE</p></div>
+      <p class="section-footnote">Seven little stars. Seven little wishes. An entire sky of possibilities.</p>
+    </section>
+
+    <section class="section music-section" id="soundtrack">
+      <div class="music-art"><div class="vinyl"><i></i></div><div class="music-spark">✦</div></div>
+      <div class="music-copy">
+        <p class="eyebrow">05 / OUR LITTLE SOUNDTRACK</p>
+        <h2>Some feelings are better expressed <em>through music.</em></h2>
+        <p>Every song carries a different feeling. A little Christmas playlist can make this corner feel like its own cosy moment.</p>
+        <div class="playlist-placeholder">
+          <span class="playlist-icon">♫</span><div><b>Christmas, softly</b><small>A playlist being prepared for you</small></div><span class="playlist-status">COMING SOON</span>
+        </div>
+        <a class="outline-btn" id="spotifyLink" href="https://open.spotify.com/" target="_blank" rel="noopener">OPEN SPOTIFY <span>↗</span></a>
+        <p class="tiny-note">The playlist link can be added after you create it in Spotify.</p>
+      </div>
+    </section>
+
+    <section class="section letter-section" id="letter">
+      <div class="section-heading">
+        <p class="eyebrow">06 / A LETTER FROM THE HEART</p>
+        <h2>A few words, <em>just for you.</em></h2>
+        <p>Nothing complicated. Just a little honesty, wrapped in a Christmas note.</p>
+      </div>
+      <div class="letter-scene">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
+          <div class="envelope-back"></div><div class="letter-paper"><span>Dear Menaya,</span><p>A little note, from the heart...</p></div><div class="envelope-front"></div><div class="wax-seal">✦</div>
+        </div>
+        <button class="primary-btn" id="openLetter">OPEN YOUR LETTER</button>
+      </div>
+      <article class="letter-content" id="letterContent" hidden>
+        <div class="letter-inner">
+          <span class="letter-date">A CHRISTMAS NOTE · 25.12.2026</span>
+          <h3>Dear Menaya,</h3>
+          <p>This Christmas, I wanted to give you something a little different — something made with time, care and a few thoughts I've wanted to put into words.</p>
+          <p>I'm genuinely grateful that our paths crossed. I appreciate your kindness, the way you make conversations feel special, and the little things that make you uniquely you.</p>
+          <p>There's a little more affection behind these words than I always know how to express in a conversation. I sometimes find it easier to put my thoughts into a letter, because I value what we have and would never want you to feel pressured by them.</p>
+          <p>Whatever the future brings, I hope you have every reason to smile, keep growing, and follow the dreams that matter to you. Thank you for being a lovely part of my days.</p>
+          <p>Wishing you a Christmas filled with warmth, peace and beautiful little moments.</p>
+          <p class="letter-signoff">With lots of appreciation,<br><span>Thejana</span> ✨</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section finale-section" id="finale">
+      <div class="finale-sky"><span class="final-star">✦</span><div class="big-tree"><div class="tree-top">✦</div><div class="tree-layer layer1"></div><div class="tree-layer layer2"></div><div class="tree-layer layer3"></div><div class="tree-trunk"></div><div class="tree-ornaments"><i>●</i><i>●</i><i>●</i><i>●</i><i>●</i><i>●</i><i>●</i></div></div></div>
+      <div class="finale-content">
+        <p class="eyebrow">THE LAST LITTLE SURPRISE</p>
+        <h2>May your world always be filled with <em>beautiful little moments.</em></h2>
+        <p>Thank you for being a lovely part of this little universe.</p>
+        <button class="primary-btn" id="lightTree">LIGHT UP THE CHRISTMAS TREE ✨</button>
+        <div class="final-message" id="finalMessage" hidden>
+          <h3>Merry Christmas, Menaya!</h3>
+          <p>Wishing you happiness, peace, and countless reasons to smile.</p>
+          <span>With appreciation, <b>Thejana</b> ❤️‍🩹</span>
+          <small>25 DECEMBER 2026</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>MADE WITH CARE BY THEJANA</span><span>✦</span><span>A LITTLE CHRISTMAS · 2026</span></footer>
+
+  <dialog id="giftDialog" class="gift-dialog">
+    <button class="dialog-close" id="closeDialog" aria-label="Close">×</button>
+    <span class="dialog-spark">✦</span><p class="eyebrow" id="dialogEyebrow">A LITTLE GIFT</p><h2 id="dialogTitle">A little note</h2><p id="dialogText"></p><button class="text-btn" id="dialogDone">KEEP EXPLORING ↗</button>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
